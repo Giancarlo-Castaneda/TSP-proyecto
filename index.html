@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TecnoAndes | Catálogo virtual</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="marca">Tecno<span>Andes</span></div>
+    <!-- M2 Búsqueda básica -->
+    <input type="search" id="buscador" class="buscador" placeholder="Buscar por nombre, por ejemplo: audífonos" aria-label="Buscar por nombre">
+    <nav id="zona-usuario" class="zona-usuario"></nav>
+    <button id="btn-carrito" class="btn-carrito" aria-label="Abrir carrito">Carrito <span id="contador-carrito" class="contador">0</span></button>
+  </header>
+
+  <main class="contenido">
+    <!-- M3 Búsqueda avanzada -->
+    <aside>
+      <button id="btn-filtros" class="btn-sec btn-filtros">Filtros</button>
+      <form id="filtros" class="filtros">
+        <h2>Búsqueda avanzada</h2>
+        <label>Categoría <select name="categoria"></select></label>
+        <label>Marca <select name="marca"></select></label>
+        <div class="rango">
+          <label>Precio desde <input type="number" name="min" min="0" step="1000" placeholder="$ mínimo"></label>
+          <label>hasta <input type="number" name="max" min="0" step="1000" placeholder="$ máximo"></label>
+        </div>
+        <label class="check"><input type="checkbox" name="disponibles"> Solo artículos disponibles</label>
+        <button type="reset" class="btn-sec">Limpiar filtros</button>
+      </form>
+    </aside>
+    <section>
+      <div class="encabezado-catalogo">
+        <h1>Catálogo</h1>
+        <p id="conteo"></p>
+      </div>
+      <div id="catalogo" class="grilla"></div>
+    </section>
+  </main>
+
+  <!-- M4 Ficha del artículo y M5 compra -->
+  <div id="modal-ficha" class="modal" hidden>
+    <div class="modal-caja ancha" role="dialog" aria-modal="true" aria-label="Ficha del artículo">
+      <button class="cerrar" data-cerrar="ficha" aria-label="Cerrar">×</button>
+      <div id="contenido-ficha"></div>
+    </div>
+  </div>
+
+  <!-- M6 Carrito -->
+  <div id="panel-carrito" class="modal lateral" hidden>
+    <div class="carrito" role="dialog" aria-modal="true" aria-label="Carrito de compras">
+      <button class="cerrar" data-cerrar="carrito" aria-label="Cerrar">×</button>
+      <h2>Tu carrito</h2>
+      <ul id="lineas-carrito" class="lineas"></ul>
+      <div class="total"><span>Total a pagar</span><strong id="total-carrito">$ 0</strong></div>
+      <button id="btn-confirmar" class="btn ancho">Confirmar pedido</button>
+    </div>
+  </div>
+
+  <!-- M1 Cuenta -->
+  <div id="modal-cuenta" class="modal" hidden>
+    <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Cuenta de usuario">
+      <button class="cerrar" data-cerrar="cuenta" aria-label="Cerrar">×</button>
+      <p id="mensaje-cuenta" class="mensaje"></p>
+      <div class="pestanas">
+        <button class="pestana" data-pestana="ingreso">Iniciar sesión</button>
+        <button class="pestana" data-pestana="registro">Crear cuenta</button>
+      </div>
+      <form id="form-ingreso" novalidate>
+        <label>Correo <input type="email" name="correo" autocomplete="email" required></label>
+        <label>Contraseña <input type="password" name="clave" autocomplete="current-password" required></label>
+        <ul class="errores"></ul>
+        <button type="submit" class="btn">Entrar</button>
+      </form>
+      <form id="form-registro" novalidate hidden>
+        <label>Nombre completo <input type="text" name="nombre" autocomplete="name" required></label>
+        <label>Correo <input type="email" name="correo" autocomplete="email" required></label>
+        <label>Contraseña <input type="password" name="clave" autocomplete="new-password" required></label>
+        <label>Confirmar contraseña <input type="password" name="confirmacion" autocomplete="new-password" required></label>
+        <ul class="errores"></ul>
+        <button type="submit" class="btn">Registrarme</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="aviso" class="aviso" role="status" hidden></div>
+  <footer class="pie">Prototipo académico · Politécnico Grancolombiano · Desarrollo de software en equipos (TSP)</footer>
+
+  <script src="js/productos.js"></script>
+  <script src="js/tienda.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/busqueda.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
